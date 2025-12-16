@@ -4,6 +4,9 @@ import Header from "./components/Header";
 import Banner from "./components/Banner";
 import MovieList from "./components/MovieList";
 import MovieSearch from "./components/MovieSearch";
+import Home from "./pages/Home";
+import About from "./pages/About";
+import Contact from "./pages/Contact";
 import { MovieProvider } from "./context/MovieProvider";
 import AuthModal from './components/AuthModal';  // ✅ Đã có import
 
@@ -11,6 +14,7 @@ function App() {
   const [movie, setMovie] = useState([]);
   const [movieRate, setMovieRate] = useState([]);
   const [movieSearch, setMovieSearch] = useState([]);
+  const [currentPage, setCurrentPage] = useState('home');
 
   const handleSearch = async (searchVal) =>{
     setMovieSearch([])
@@ -64,18 +68,22 @@ function App() {
   return (
     <>
       <MovieProvider>
-        <AuthModal />  {/* ⭐ THÊM DÒNG NÀY */}
+        <AuthModal />
         <div className="bg-black pb-10">
-          <Header onSearch={handleSearch} />
-          <Banner />
-          {movieSearch.length > 0 ? (
-            <MovieSearch title={"Kết quả tìm kiếm"} data={movieSearch} />
-          ) : (
-            <>
-              <MovieList title={"Phim Hot"} data={movie} />
-              <MovieList title={"Phim Đề Cử"} data={movieRate} />
-            </>
-          )}
+          <Header onSearch={handleSearch} onNavigate={setCurrentPage} currentPage={currentPage} />
+          <div>
+            {currentPage === 'home' && (
+              <Home movie={movie} movieRate={movieRate} movieSearch={movieSearch} />
+            )}
+
+            {currentPage === 'about' && (
+              <About onNavigate={setCurrentPage} />
+            )}
+
+            {currentPage === 'contact' && (
+              <Contact onNavigate={setCurrentPage} />
+            )}
+          </div>
         </div>
       </MovieProvider>
     </>

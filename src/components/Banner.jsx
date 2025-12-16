@@ -27,12 +27,7 @@ const Banner = () => {
                 <img src={IconRatingHalf} alt="rating" className="w-8 h-8" />
               </div>
               <p className="text-white">
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the standard dummy text ever
-                since the 1500s, when an unknown printer took a galley of type
-                and scrambled it to make a type specimen book. It has survived
-                not only five centuries, but also the leap into electronic
-                typesetting,
+                Nghe Nói Em Thích Tôi là bộ phim ngôn tình hiện đại đề tài y khoa chuyển thể từ tiểu thuyết cùng tên của tác giả Cát Tường Dạ.
               </p>
             </div>
 

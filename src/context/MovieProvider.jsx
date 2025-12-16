@@ -22,11 +22,30 @@ const MovieProvider = ({ children }) => {
   const [movieDetails, setMovieDetails] = useState(null);
 
   const handleVideoTrailer = async (movieId) => {
+    const apiKey = import.meta.env.VITE_API_KEY;
+
+    // If no TMDB API key available, use local sampleMovies as a fallback
+    if (!apiKey) {
+      const sample = sampleMovies.find((m) => m.id === movieId) || sampleMovies.find((m) => (m.title || "").toLowerCase() === (""));
+      if (sample) {
+        setTrailerUrl(sample.trailerKey || "");
+        setMovieDetails(sample);
+        setIsOpen(true);
+        return;
+      }
+
+      // if no sample found, set state to indicate no trailer
+      setTrailerUrl("");
+      setMovieDetails(null);
+      setIsOpen(true);
+      return;
+    }
+
     const options = {
       method: "GET",
       headers: {
         accept: "application/json",
-        Authorization: `Bearer ${import.meta.env.VITE_API_KEY}`,
+        Authorization: `Bearer ${apiKey}`,
       },
     };
 
@@ -37,7 +56,7 @@ const MovieProvider = ({ children }) => {
         options
       );
       const data = await response.json();
-      const key = data.results?.find((v) => v.type === "Trailer" || v.type === "Teaser")?.key || data.results[0]?.key;
+      const key = data.results?.find((v) => v.type === "Trailer" || v.type === "Teaser")?.key || data.results?.[0]?.key;
 
       // Fetch movie details (title, overview, genres, release_date, poster) and credits/runtime
       const detailRes = await fetch(

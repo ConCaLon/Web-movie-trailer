@@ -2,7 +2,7 @@ import React, { useState, useContext } from 'react';
 import PropTypes from 'prop-types';
 import { AuthContext } from '../context/AuthContext';
 
-function Header({ onSearch }) {
+function Header({ onSearch, onNavigate, currentPage }) {
   const [textSearch, setSearch] = useState('');
   const [showUserMenu, setShowUserMenu] = useState(false);
   const { user, logout, openAuthModal } = useContext(AuthContext);
@@ -26,17 +26,19 @@ function Header({ onSearch }) {
   return (
     <div className="p-4 bg-black flex items-center justify-between fixed top-0 left-0 right-0 z-50">
       <div className="flex items-center space-x-4">
-        <h1 className="text-[30px] uppercase font-bold text-red-700">Movie</h1>
+        <button onClick={() => onNavigate && onNavigate('home')} className="text-[30px] uppercase font-bold text-red-700 focus:outline-none">
+          Movie
+        </button>
         <nav className="flex items-center space-x-4">
-          <a href="#" className="text-white hover:text-red-600 transition-colors">
+          <button onClick={() => onNavigate('home')} className={`text-white transition-colors ${currentPage==='home' ? 'text-red-500' : 'hover:text-red-600'}`}>
             Home
-          </a>
-          <a href="#" className="text-white hover:text-red-600 transition-colors">
+          </button>
+          <button onClick={() => onNavigate('about')} className={`text-white transition-colors ${currentPage==='about' ? 'text-red-500' : 'hover:text-red-600'}`}>
             About
-          </a>
-          <a href="#" className="text-white hover:text-red-600 transition-colors">
+          </button>
+          <button onClick={() => onNavigate('contact')} className={`text-white transition-colors ${currentPage==='contact' ? 'text-red-500' : 'hover:text-red-600'}`}>
             Contact
-          </a>
+          </button>
         </nav>
       </div>
       
